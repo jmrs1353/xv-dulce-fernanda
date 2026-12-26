@@ -10,5 +10,7 @@
   // Aquí se guardan los cambios hechos con el lápiz. Cloudflare crea el almacén solo.
   "kv_namespaces": [{ "binding": "DATOS" }],
   // Máximo de intentos de contraseña por minuto desde una misma conexión.
-  "ratelimits": [{ "name": "INTENTOS", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }]
+  "ratelimits": [{ "name": "INTENTOS", "namespace_id": "1001", "simple": { "limit": 10, "period": 60 } }],
+  // Las vistas previas de los pull requests no usan el almacén: muestran lo que hay en el repositorio.
+  "previews": {}
 }

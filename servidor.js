@@ -43,7 +43,7 @@ function limpiar(datos) {
 
 async function api(ruta, request, env) {
   if (ruta === '/api/cancion' && (request.method === 'GET' || request.method === 'HEAD')) {
-    const { value, metadata } = await env.DATOS.getWithMetadata('cancion', 'arrayBuffer');
+    const { value, metadata } = env.DATOS ? await env.DATOS.getWithMetadata('cancion', 'arrayBuffer') : {};
     if (!value) return new Response('No hay canción', { status: 404 });
     return porPartes(request, value, metadata?.tipo || 'audio/mpeg');
   }
@@ -93,7 +93,7 @@ async function pagina(url, env) {
   const [base, guardado] = await Promise.all([
     env.ASSETS.fetch(new Request(new URL('/', url))),
     // Si el almacén falla, los invitados ven la versión del repositorio.
-    env.DATOS.get('estado').catch(() => null),
+    env.DATOS ? env.DATOS.get('estado').catch(() => null) : null,
   ]);
   const headers = new Headers(base.headers);
   headers.delete('etag');
