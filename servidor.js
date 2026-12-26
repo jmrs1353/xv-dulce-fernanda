@@ -98,7 +98,11 @@ async function pagina(url, env) {
   const headers = new Headers(base.headers);
   headers.delete('etag');
   headers.set('cache-control', 'no-cache');
-  let r = new HTMLRewriter().on('html', { element(e) { e.setAttribute('data-edit', ''); } });
+  let r = new HTMLRewriter()
+    .on('html', { element(e) { e.setAttribute('data-edit', ''); } })
+    // La vista previa de WhatsApp usa la dirección con la que se abrió la página, aunque cambie el subdominio.
+    .on('meta[property="og:image"]', { element(e) { e.setAttribute('content', `${url.origin}/preview.jpg`); } })
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute('content', `${url.origin}/`); } });
   if (guardado) r = r.on('#state', { element(e) { e.setInnerContent(guardado.replace(/</g, '\\u003c'), { html: true }); } });
   return r.transform(new Response(base.body, { status: base.status, headers }));
 }
